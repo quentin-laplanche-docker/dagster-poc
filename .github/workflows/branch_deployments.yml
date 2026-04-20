@@ -22,20 +22,20 @@ jobs:
       - name: Parse cloud workspace
         if: env.ENABLE_FAST_DEPLOYS != 'true'
         id: parse-workspace
-        uses: dagster-io/dagster-cloud-action/actions/utils/parse_workspace@v0.1
+        uses: dagster-io/dagster-cloud-action/actions/utils/parse_workspace@d171ed1a18af759478b2613279bf6bdf2a6587e4 # v0.1
         with:
           dagster_cloud_file: dagster_cloud.yaml
 
       - name: Checkout
         if: env.ENABLE_FAST_DEPLOYS == 'true'
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
         with:
           ref: ${{ github.head_ref }}
           path: project-repo
           
       - name: Build and deploy Python executable
         if: env.ENABLE_FAST_DEPLOYS == 'true'
-        uses: dagster-io/dagster-cloud-action/actions/build_deploy_python_executable@pex-v0.1
+        uses: dagster-io/dagster-cloud-action/actions/build_deploy_python_executable@d171ed1a18af759478b2613279bf6bdf2a6587e4 # pex-v0.1
         with:
           dagster_cloud_file: "$GITHUB_WORKSPACE/project-repo/dagster_cloud.yaml"
           build_output_dir: "$GITHUB_WORKSPACE/build"
@@ -54,11 +54,11 @@ jobs:
         location: ${{ fromJSON(needs.dagster_cloud_default_deploy.outputs.build_info) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
         with:
           ref: ${{ github.head_ref }}
       - name: Build and deploy to Dagster Cloud serverless
-        uses: dagster-io/dagster-cloud-action/actions/serverless_branch_deploy@v0.1
+        uses: dagster-io/dagster-cloud-action/actions/serverless_branch_deploy@d171ed1a18af759478b2613279bf6bdf2a6587e4 # v0.1
         with:
           dagster_cloud_api_token: ${{ secrets.DAGSTER_CLOUD_API_TOKEN }}
           location: ${{ toJson(matrix.location) }}
